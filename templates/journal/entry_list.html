@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}All Entries - Daily Journal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-list"></i> All Entries</h2>
+    <a href="{% url 'entry_create' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> New Entry
+    </a>
+</div>
+
+{% if entries %}
+    <div class="row">
+        {% for entry in entries %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-file-alt"></i> {{ entry.title|truncatechars:30 }}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ entry.get_short_content }}</p>
+                    <div class="entry-meta">
+                        <small class="text-muted">
+                            <i class="fas fa-calendar"></i> {{ entry.date_created|date:"M d, Y" }}
+                            <br>
+                            <i class="fas fa-clock"></i> {{ entry.date_created|time:"g:i A" }}
+                        </small>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <div class="btn-group w-100" role="group">
+                        <a href="{% url 'entry_detail' entry.pk %}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{% url 'entry_edit' entry.pk %}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{% url 'entry_delete' entry.pk %}" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <i class="fas fa-book-open"></i>
+        <h3>No entries yet</h3>
+        <p>Start your journaling journey by creating your first entry!</p>
+        <a href="{% url 'entry_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create Your First Entry
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
